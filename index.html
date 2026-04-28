@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Briefing — Site para Clínica de Psicologia</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --sage: #7A9E87;
+    --sage-light: #B5CFC0;
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --charcoal: #2C2C2C;
+    --muted: #7A7A7A;
+    --border: #DDD8CC;
+    --accent: #C17F5A;
+    --accent-light: #EDD9C8;
+    --radius: 14px;
+    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    background: var(--charcoal);
+    padding: 56px 32px 64px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 120%, rgba(122,158,135,0.25) 0%, transparent 70%);
+  }
+  .hero-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage-light);
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    color: var(--warm-white);
+    line-height: 1.2;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--sage-light);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    max-width: 480px;
+    margin: 0 auto;
+    line-height: 1.7;
+    position: relative;
+  }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 32px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .progress-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 4px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--sage), var(--accent));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  }
+  .step-counter {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* ── MAIN ── */
+  .main {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+  }
+
+  /* ── SECTION CARD ── */
+  .section-card {
+    display: none;
+    animation: fadeUp 0.4s ease both;
+  }
+  .section-card.active { display: block; }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 36px;
+  }
+  .section-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--charcoal);
+    color: var(--sage-light);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .section-meta { flex: 1; }
+  .section-number {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: var(--charcoal);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .section-desc {
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* ── QUESTIONS ── */
+  .question-group {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+  .question {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 26px;
+    transition: border-color var(--transition), box-shadow var(--transition);
+  }
+  .question:focus-within {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 3px rgba(122,158,135,0.12);
+  }
+  .question-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+    margin-bottom: 12px;
+    line-height: 1.5;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+  }
+  .q-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--sage);
+    border-radius: 50%;
+    margin-top: 6px;
+    flex-shrink: 0;
+  }
+  .question input[type="text"],
+  .question textarea,
+  .question select {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 11px 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    outline: none;
+    transition: border-color var(--transition);
+    resize: vertical;
+  }
+  .question input[type="text"]:focus,
+  .question textarea:focus,
+  .question select:focus {
+    border-color: var(--sage);
+  }
+  .question textarea { min-height: 80px; }
+
+  /* checkbox / radio grid */
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 10px 14px;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+    user-select: none;
+  }
+  .check-item:hover { background: var(--accent-light); border-color: var(--accent); }
+  .check-item input { display: none; }
+  .check-item input:checked ~ .check-box {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .check-item input:checked ~ .check-box::after { opacity: 1; }
+  .check-item:has(input:checked) {
+    background: rgba(122,158,135,0.12);
+    border-color: var(--sage);
+  }
+  .check-box {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    position: relative;
+    transition: var(--transition);
+  }
+  .check-box::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 10 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 4l3 3 5-6' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .check-label { font-size: 13.5px; color: var(--charcoal); line-height: 1.3; }
+
+  /* radio pill */
+  .radio-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .radio-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 99px;
+    padding: 8px 18px;
+    cursor: pointer;
+    transition: var(--transition);
+    user-select: none;
+  }
+  .radio-pill input { display: none; }
+  .radio-pill:has(input:checked) {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: white;
+  }
+  .radio-pill span { font-size: 13.5px; }
+
+  /* ── NAV BUTTONS ── */
+  .nav-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 44px;
+    gap: 16px;
+  }
+  .btn {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 12px 28px;
+    border-radius: 99px;
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1.5px solid var(--border);
+  }
+  .btn-ghost:hover { border-color: var(--charcoal); color: var(--charcoal); }
+  .btn-primary {
+    background: var(--charcoal);
+    color: white;
+  }
+  .btn-primary:hover { background: #111; transform: translateY(-1px); box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+  .btn-submit {
+    background: linear-gradient(135deg, var(--sage), var(--accent));
+    color: white;
+    padding: 14px 36px;
+    font-size: 15px;
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(193,127,90,0.35); }
+
+  /* ── SUCCESS ── */
+  .success-screen {
+    display: none;
+    text-align: center;
+    padding: 80px 24px;
+    animation: fadeUp 0.5s ease both;
+  }
+  .success-screen.active { display: block; }
+  .success-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--sage), var(--sage-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    margin: 0 auto 28px;
+  }
+  .success-screen h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    margin-bottom: 14px;
+  }
+  .success-screen p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto 36px;
+  }
+  .result-box {
+    background: var(--warm-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    text-align: left;
+    max-width: 680px;
+    margin: 0 auto;
+    max-height: 380px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: var(--charcoal);
+  }
+  .copy-btn {
+    margin-top: 20px;
+    background: var(--charcoal);
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 11px 26px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .copy-btn:hover { background: #111; }
+  .copy-btn.copied { background: var(--sage); }
+
+  .whatsapp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 99px;
+    padding: 13px 32px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+  }
+  .whatsapp-btn:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(37,211,102,0.35); }
+
+  .success-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+  }
+  .success-actions .hint {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-eyebrow">Briefing para Desenvolvimento Web</div>
+  <h1>Site para sua<br><em>Clínica de Psicologia</em></h1>
+  <p class="hero-sub">Responda as perguntas abaixo para criarmos um site personalizado, que conecta de verdade com seus pacientes.</p>
+</header>
+
+<div class="progress-wrap" id="progressWrap" style="display:none;">
+  <span class="progress-label" id="progressLabel">Etapa 1</span>
+  <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+  <span class="step-counter" id="stepCounter">1 de 12</span>
+</div>
+
+<div class="main">
+
+  <!-- ═══ SEÇÃO 1 ═══ -->
+  <div class="section-card active" data-section="1">
+    <div class="section-header">
+      <div class="section-icon">🧠</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 01 · Posicionamento</div>
+        <h2 class="section-title">Essência da Clínica</h2>
+        <p class="section-desc">Essas respostas definem o "DNA" do site — a base de tudo.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual é o nome da clínica? Existe algum significado por trás dele?</div>
+        <textarea name="nome_clinica" placeholder="Ex: Clínica Mente Viva — o nome surgiu da ideia de uma mente que está sempre em movimento, crescendo…"></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual é a principal proposta da clínica?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="proposta" value="Acolhimento"><span class="check-box"></span><span class="check-label">Acolhimento</span></label>
+          <label class="check-item"><input type="checkbox" name="proposta" value="Resultado"><span class="check-box"></span><span class="check-label">Resultado</span></label>
+          <label class="check-item"><input type="checkbox" name="proposta" value="Transformação"><span class="check-box"></span><span class="check-label">Transformação</span></label>
+          <label class="check-item"><input type="checkbox" name="proposta" value="Escuta ativa"><span class="check-box"></span><span class="check-label">Escuta ativa</span></label>
+          <label class="check-item"><input type="checkbox" name="proposta" value="Outro"><span class="check-box"></span><span class="check-label">Outro</span></label>
+        </div>
+        <textarea name="proposta_obs" placeholder="Descreva com suas palavras..." style="margin-top:12px;"></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>O que diferencia vocês de outras clínicas de psicologia?</div>
+        <textarea name="diferencial" placeholder="Ex: Atendimento humanizado, equipe multidisciplinar, método próprio..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual sentimento vocês querem transmitir no site?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Segurança"><span class="check-box"></span><span class="check-label">Segurança</span></label>
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Acolhimento"><span class="check-box"></span><span class="check-label">Acolhimento</span></label>
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Leveza"><span class="check-box"></span><span class="check-label">Leveza</span></label>
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Autoridade"><span class="check-box"></span><span class="check-label">Autoridade</span></label>
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Esperança"><span class="check-box"></span><span class="check-label">Esperança</span></label>
+          <label class="check-item"><input type="checkbox" name="sentimento" value="Confiança"><span class="check-box"></span><span class="check-label">Confiança</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Se tivesse que resumir a clínica em 1 frase, qual seria?</div>
+        <input type="text" name="frase_clinica" placeholder="Ex: Cuidamos da sua mente com ciência e humanidade.">
+      </div>
+    </div>
+    <div class="nav-row">
+      <div></div>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 2 ═══ -->
+  <div class="section-card" data-section="2">
+    <div class="section-header">
+      <div class="section-icon">👥</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 02 · Público-alvo</div>
+        <h2 class="section-title">Para quem vocês atendem?</h2>
+        <p class="section-desc">Crucial para conversão — sem isso o site fica genérico.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Quem é o público principal? (idade, gênero, momento de vida)</div>
+        <textarea name="publico_descricao" placeholder="Ex: Adultos de 25 a 45 anos, maioria mulheres, em momentos de transição de vida..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Quais faixas de idade vocês atendem?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="faixa_etaria" value="Crianças"><span class="check-box"></span><span class="check-label">Crianças</span></label>
+          <label class="check-item"><input type="checkbox" name="faixa_etaria" value="Adolescentes"><span class="check-box"></span><span class="check-label">Adolescentes</span></label>
+          <label class="check-item"><input type="checkbox" name="faixa_etaria" value="Adultos"><span class="check-box"></span><span class="check-label">Adultos</span></label>
+          <label class="check-item"><input type="checkbox" name="faixa_etaria" value="Casais"><span class="check-box"></span><span class="check-label">Casais</span></label>
+          <label class="check-item"><input type="checkbox" name="faixa_etaria" value="Idosos"><span class="check-box"></span><span class="check-label">Idosos</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Quais são as principais dores do público?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="dores" value="Ansiedade"><span class="check-box"></span><span class="check-label">Ansiedade</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Depressão"><span class="check-box"></span><span class="check-label">Depressão</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Relacionamentos"><span class="check-box"></span><span class="check-label">Relacionamentos</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Burnout"><span class="check-box"></span><span class="check-label">Burnout</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Autoestima"><span class="check-box"></span><span class="check-label">Autoestima</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Fobias"><span class="check-box"></span><span class="check-label">Fobias</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Luto"><span class="check-box"></span><span class="check-label">Luto</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="TDAH"><span class="check-box"></span><span class="check-label">TDAH</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Trauma"><span class="check-box"></span><span class="check-label">Trauma</span></label>
+          <label class="check-item"><input type="checkbox" name="dores" value="Outros"><span class="check-box"></span><span class="check-label">Outros</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Esse público já sabe que precisa de terapia ou ainda está em dúvida?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="consciencia" value="Já sabe"><span>✅ Já sabe</span></label>
+          <label class="radio-pill"><input type="radio" name="consciencia" value="Ainda em dúvida"><span>🤔 Ainda em dúvida</span></label>
+          <label class="radio-pill"><input type="radio" name="consciencia" value="Misto"><span>⚖️ Misto</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>O que normalmente impede esse paciente de procurar ajuda?</div>
+        <textarea name="barreiras" placeholder="Ex: Medo do julgamento, custo, não saber por onde começar..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 3 ═══ -->
+  <div class="section-card" data-section="3">
+    <div class="section-header">
+      <div class="section-icon">🧑‍⚕️</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 03 · Profissionais</div>
+        <h2 class="section-title">Quem são os psicólogos?</h2>
+        <p class="section-desc">Aqui você constrói confiança e autoridade.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Quem são os psicólogos da clínica? (nome, formação, CRP)</div>
+        <textarea name="profissionais" placeholder="Ex: Dra. Ana Silva — CRP 06/123456, formada pela USP, especialização em TCC..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Abordagens utilizadas</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="abordagens" value="TCC"><span class="check-box"></span><span class="check-label">TCC</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Psicanálise"><span class="check-box"></span><span class="check-label">Psicanálise</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Humanista"><span class="check-box"></span><span class="check-label">Humanista</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Gestalt"><span class="check-box"></span><span class="check-label">Gestalt</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Sistêmica"><span class="check-box"></span><span class="check-label">Sistêmica</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="EMDR"><span class="check-box"></span><span class="check-label">EMDR</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="ACT"><span class="check-box"></span><span class="check-label">ACT</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Neuropsicologia"><span class="check-box"></span><span class="check-label">Neuropsicologia</span></label>
+          <label class="check-item"><input type="checkbox" name="abordagens" value="Outra"><span class="check-box"></span><span class="check-label">Outra</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Tem algum número forte para mostrar? (pacientes atendidos, anos de experiência)</div>
+        <textarea name="numeros" placeholder="Ex: +500 pacientes atendidos, 8 anos de atuação, 3 psicólogos..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual é o posicionamento desejado?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="posicionamento_tom" value="Técnico/científico"><span>🔬 Técnico / científico</span></label>
+          <label class="radio-pill"><input type="radio" name="posicionamento_tom" value="Humanizado/próximo"><span>🤝 Humanizado / próximo</span></label>
+          <label class="radio-pill"><input type="radio" name="posicionamento_tom" value="Equilíbrio entre os dois"><span>⚖️ Equilíbrio</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 4 ═══ -->
+  <div class="section-card" data-section="4">
+    <div class="section-header">
+      <div class="section-icon">🧩</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 04 · Serviços</div>
+        <h2 class="section-title">O que vocês oferecem?</h2>
+        <p class="section-desc">Define a estrutura do site.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Quais serviços são oferecidos?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="servicos" value="Psicoterapia individual"><span class="check-box"></span><span class="check-label">Psicoterapia individual</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Terapia de casal"><span class="check-box"></span><span class="check-label">Terapia de casal</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Atendimento infantil"><span class="check-box"></span><span class="check-label">Atendimento infantil</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Avaliação neuropsicológica"><span class="check-box"></span><span class="check-label">Avaliação neuropsicológica</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Orientação parental"><span class="check-box"></span><span class="check-label">Orientação parental</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Grupos terapêuticos"><span class="check-box"></span><span class="check-label">Grupos terapêuticos</span></label>
+          <label class="check-item"><input type="checkbox" name="servicos" value="Outro"><span class="check-box"></span><span class="check-label">Outro</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Modalidade de atendimento</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="modalidade" value="Presencial"><span>🏢 Presencial</span></label>
+          <label class="radio-pill"><input type="radio" name="modalidade" value="Online"><span>💻 Online</span></label>
+          <label class="radio-pill"><input type="radio" name="modalidade" value="Ambos"><span>🔀 Ambos</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Existe algum serviço "carro-chefe"?</div>
+        <input type="text" name="carro_chefe" placeholder="Ex: Psicoterapia individual para adultos com foco em ansiedade">
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Existe algum método próprio ou abordagem diferenciada?</div>
+        <textarea name="metodo_proprio" placeholder="Ex: Método integrativo próprio que combina TCC com mindfulness..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 5 ═══ -->
+  <div class="section-card" data-section="5">
+    <div class="section-header">
+      <div class="section-icon">💬</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 05 · Linguagem</div>
+        <h2 class="section-title">Como vocês se comunicam?</h2>
+        <p class="section-desc">Aqui você define o tom de voz do site.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Nível da comunicação</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="nivel_com" value="Mais técnica"><span>🎓 Mais técnica</span></label>
+          <label class="radio-pill"><input type="radio" name="nivel_com" value="Mais simples"><span>💬 Mais simples</span></label>
+          <label class="radio-pill"><input type="radio" name="nivel_com" value="Intermediária"><span>⚖️ Intermediária</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Querem evitar termos psicológicos complexos?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="evitar_termos" value="Sim"><span>✅ Sim</span></label>
+          <label class="radio-pill"><input type="radio" name="evitar_termos" value="Não"><span>❌ Não</span></label>
+          <label class="radio-pill"><input type="radio" name="evitar_termos" value="Depende do contexto"><span>🤔 Depende</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Estilo de linguagem preferido</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="estilo_linguagem" value="Acolhedora"><span class="check-box"></span><span class="check-label">Acolhedora</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_linguagem" value="Direta"><span class="check-box"></span><span class="check-label">Direta</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_linguagem" value="Educativa"><span class="check-box"></span><span class="check-label">Educativa</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_linguagem" value="Inspiradora"><span class="check-box"></span><span class="check-label">Inspiradora</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_linguagem" value="Empática"><span class="check-box"></span><span class="check-label">Empática</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Tem alguma frase que representa a clínica?</div>
+        <input type="text" name="frase_representativa" placeholder="Ex: Aqui, você não precisa ter tudo resolvido para começar.">
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 6 ═══ -->
+  <div class="section-card" data-section="6">
+    <div class="section-header">
+      <div class="section-icon">🧠</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 06 · Jornada do Paciente</div>
+        <h2 class="section-title">Como o paciente chega até vocês?</h2>
+        <p class="section-desc">Isso impacta diretamente na conversão do site.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Como o paciente normalmente chega até vocês?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="canal_chegada" value="Indicação"><span class="check-box"></span><span class="check-label">Indicação</span></label>
+          <label class="check-item"><input type="checkbox" name="canal_chegada" value="Instagram"><span class="check-box"></span><span class="check-label">Instagram</span></label>
+          <label class="check-item"><input type="checkbox" name="canal_chegada" value="Google"><span class="check-box"></span><span class="check-label">Google</span></label>
+          <label class="check-item"><input type="checkbox" name="canal_chegada" value="Plataformas (Zenklub, etc)"><span class="check-box"></span><span class="check-label">Plataformas</span></label>
+          <label class="check-item"><input type="checkbox" name="canal_chegada" value="Outros"><span class="check-box"></span><span class="check-label">Outros</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual é a principal dúvida antes de agendar?</div>
+        <textarea name="duvida_principal" placeholder="Ex: Se a terapia vai funcionar para mim, qual é o valor, se o psicólogo vai me entender..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Existe resistência em relação a?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="resistencia" value="Preço"><span class="check-box"></span><span class="check-label">Preço</span></label>
+          <label class="check-item"><input type="checkbox" name="resistencia" value="Tempo"><span class="check-box"></span><span class="check-label">Tempo</span></label>
+          <label class="check-item"><input type="checkbox" name="resistencia" value="Medo da terapia"><span class="check-box"></span><span class="check-label">Medo da terapia</span></label>
+          <label class="check-item"><input type="checkbox" name="resistencia" value="Vergonha"><span class="check-box"></span><span class="check-label">Vergonha</span></label>
+          <label class="check-item"><input type="checkbox" name="resistencia" value="Desconfiança"><span class="check-box"></span><span class="check-label">Desconfiança</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Como funciona o primeiro atendimento? Vocês oferecem sessão experimental ou avaliação inicial?</div>
+        <textarea name="primeiro_atendimento" placeholder="Ex: Fazemos uma sessão de acolhimento gratuita de 30 min antes de começar o processo..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 7 ═══ -->
+  <div class="section-card" data-section="7">
+    <div class="section-header">
+      <div class="section-icon">💰</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 07 · Conversão</div>
+        <h2 class="section-title">Estratégia comercial</h2>
+        <p class="section-desc">Aqui você transforma o site em máquina de leads.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual ação principal do site?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="acao_principal" value="WhatsApp"><span>📱 WhatsApp</span></label>
+          <label class="radio-pill"><input type="radio" name="acao_principal" value="Formulário"><span>📋 Formulário</span></label>
+          <label class="radio-pill"><input type="radio" name="acao_principal" value="Agendamento direto"><span>📅 Agendamento direto</span></label>
+          <label class="radio-pill"><input type="radio" name="acao_principal" value="Ligação"><span>📞 Ligação</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual CTA (chamada para ação) principal?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="cta" value="Agendar consulta"><span>Agendar consulta</span></label>
+          <label class="radio-pill"><input type="radio" name="cta" value="Falar com um psicólogo"><span>Falar com um psicólogo</span></label>
+          <label class="radio-pill"><input type="radio" name="cta" value="Começar minha jornada"><span>Começar minha jornada</span></label>
+          <label class="radio-pill"><input type="radio" name="cta" value="Outro"><span>Outro</span></label>
+        </div>
+        <input type="text" name="cta_outro" placeholder="Se outro, qual?" style="margin-top:12px;">
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual o tempo médio de resposta no WhatsApp?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="tempo_resposta" value="Menos de 1 hora"><span>⚡ &lt; 1 hora</span></label>
+          <label class="radio-pill"><input type="radio" name="tempo_resposta" value="No mesmo dia"><span>☀️ No mesmo dia</span></label>
+          <label class="radio-pill"><input type="radio" name="tempo_resposta" value="Em até 24h"><span>📅 Em até 24h</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Qual argumento forte de conversão vocês têm?</div>
+        <textarea name="argumento_conversao" placeholder="Ex: Atendimento rápido, flexibilidade de horários, sigilo absoluto, sem lista de espera..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 8 ═══ -->
+  <div class="section-card" data-section="8">
+    <div class="section-header">
+      <div class="section-icon">📍</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 08 · Estrutura Física</div>
+        <h2 class="section-title">Onde vocês estão?</h2>
+        <p class="section-desc">Se houver espaço físico, isso agrega muito ao site.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Onde fica a clínica? Quais cidades atendem?</div>
+        <input type="text" name="localizacao" placeholder="Ex: São Paulo, SP — Pinheiros. Também atendemos online para todo o Brasil.">
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Como é o ambiente da clínica?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="ambiente" value="Moderno"><span class="check-box"></span><span class="check-label">Moderno</span></label>
+          <label class="check-item"><input type="checkbox" name="ambiente" value="Acolhedor"><span class="check-box"></span><span class="check-label">Acolhedor</span></label>
+          <label class="check-item"><input type="checkbox" name="ambiente" value="Minimalista"><span class="check-box"></span><span class="check-label">Minimalista</span></label>
+          <label class="check-item"><input type="checkbox" name="ambiente" value="Sofisticado"><span class="check-box"></span><span class="check-label">Sofisticado</span></label>
+          <label class="check-item"><input type="checkbox" name="ambiente" value="Natural/orgânico"><span class="check-box"></span><span class="check-label">Natural</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Tem fotos reais do espaço?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="fotos_espaco" value="Sim, profissionais"><span>📸 Sim, profissionais</span></label>
+          <label class="radio-pill"><input type="radio" name="fotos_espaco" value="Sim, informais"><span>🤳 Sim, informais</span></label>
+          <label class="radio-pill"><input type="radio" name="fotos_espaco" value="Não"><span>❌ Não</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 9 ═══ -->
+  <div class="section-card" data-section="9">
+    <div class="section-header">
+      <div class="section-icon">⭐</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 09 · Prova Social</div>
+        <h2 class="section-title">O que os pacientes dizem?</h2>
+        <p class="section-desc">Depoimentos reais são um dos maiores gatilhos de conversão.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Possuem depoimentos de pacientes que podem ser usados no site?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="depoimentos" value="Sim, com autorização"><span>✅ Sim, com autorização</span></label>
+          <label class="radio-pill"><input type="radio" name="depoimentos" value="Sim, mas anônimos"><span>🙈 Sim, mas anônimos</span></label>
+          <label class="radio-pill"><input type="radio" name="depoimentos" value="Não ainda"><span>❌ Não ainda</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Possuem avaliações no Google? Qual a nota média?</div>
+        <input type="text" name="google_avaliacoes" placeholder="Ex: 4.9 estrelas com 87 avaliações">
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Já apareceram em mídia, podcasts, artigos ou parcerias relevantes?</div>
+        <textarea name="midia" placeholder="Ex: Entrevista no podcast X, artigo no portal Y, parceria com empresa Z..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 10 ═══ -->
+  <div class="section-card" data-section="10">
+    <div class="section-header">
+      <div class="section-icon">📸</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 10 · Visual</div>
+        <h2 class="section-title">Identidade visual</h2>
+        <p class="section-desc">Definir o visual antes evita retrabalho depois.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Possuem fotos profissionais dos psicólogos?</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="fotos_profissionais" value="Sim"><span>✅ Sim</span></label>
+          <label class="radio-pill"><input type="radio" name="fotos_profissionais" value="Não"><span>❌ Não</span></label>
+          <label class="radio-pill"><input type="radio" name="fotos_profissionais" value="Vamos fazer"><span>📅 Vamos fazer</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Preferência de imagens</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="tipo_imagens" value="Fotos reais"><span>📷 Fotos reais</span></label>
+          <label class="radio-pill"><input type="radio" name="tipo_imagens" value="Banco de imagens"><span>🖼️ Banco de imagens</span></label>
+          <label class="radio-pill"><input type="radio" name="tipo_imagens" value="Ilustrações"><span>🎨 Ilustrações</span></label>
+          <label class="radio-pill"><input type="radio" name="tipo_imagens" value="Misto"><span>🔀 Misto</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Estilo visual preferido</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="estilo_visual" value="Clean/minimalista"><span class="check-box"></span><span class="check-label">Clean / minimalista</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_visual" value="Emocional/humanizado"><span class="check-box"></span><span class="check-label">Emocional / humanizado</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_visual" value="Sofisticado/premium"><span class="check-box"></span><span class="check-label">Sofisticado / premium</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_visual" value="Moderno/tecnológico"><span class="check-box"></span><span class="check-label">Moderno / tecnológico</span></label>
+          <label class="check-item"><input type="checkbox" name="estilo_visual" value="Natural/orgânico"><span class="check-box"></span><span class="check-label">Natural / orgânico</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Cores já definidas? (se sim, informe os códigos hex ou descreva)</div>
+        <input type="text" name="cores" placeholder="Ex: Verde sage (#7A9E87) e bege (#F5F0E8), ou: ainda não temos cores definidas">
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 11 ═══ -->
+  <div class="section-card" data-section="11">
+    <div class="section-header">
+      <div class="section-icon">⚖️</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 11 · Informações Legais</div>
+        <h2 class="section-title">Conformidade legal</h2>
+        <p class="section-desc">Obrigatório para qualquer clínica.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Informe o CRP de cada profissional</div>
+        <textarea name="crp" placeholder="Ex: Dra. Ana — CRP 06/123456 | Dr. Carlos — CRP 06/654321"></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Já possuem os documentos abaixo?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="documentos" value="Política de privacidade"><span class="check-box"></span><span class="check-label">Política de privacidade</span></label>
+          <label class="check-item"><input type="checkbox" name="documentos" value="Termos de uso"><span class="check-box"></span><span class="check-label">Termos de uso</span></label>
+          <label class="check-item"><input type="checkbox" name="documentos" value="Termo de sigilo"><span class="check-box"></span><span class="check-label">Termo de sigilo</span></label>
+          <label class="check-item"><input type="checkbox" name="documentos" value="Contrato de prestação de serviço"><span class="check-box"></span><span class="check-label">Contrato de serviço</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Possuem CNPJ e razão social da clínica?</div>
+        <input type="text" name="cnpj" placeholder="Ex: Clínica Mente Viva LTDA — CNPJ: 00.000.000/0001-00">
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-primary" onclick="nextSection()">Próxima etapa →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SEÇÃO 12 ═══ -->
+  <div class="section-card" data-section="12">
+    <div class="section-header">
+      <div class="section-icon">🚀</div>
+      <div class="section-meta">
+        <div class="section-number">Seção 12 · Estratégia</div>
+        <h2 class="section-title">Nível avançado</h2>
+        <p class="section-desc">Para quem quer escalar com o site.</p>
+      </div>
+    </div>
+    <div class="question-group">
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Objetivo principal do site</div>
+        <div class="radio-row">
+          <label class="radio-pill"><input type="radio" name="objetivo_site" value="Apenas institucional"><span>🏛️ Apenas institucional</span></label>
+          <label class="radio-pill"><input type="radio" name="objetivo_site" value="Gerar leads"><span>🎯 Gerar leads</span></label>
+          <label class="radio-pill"><input type="radio" name="objetivo_site" value="Ambos"><span>⚡ Ambos</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Pretendem rodar tráfego pago?</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="trafego_pago" value="Google Ads"><span class="check-box"></span><span class="check-label">Google Ads</span></label>
+          <label class="check-item"><input type="checkbox" name="trafego_pago" value="Meta Ads"><span class="check-box"></span><span class="check-label">Meta Ads</span></label>
+          <label class="check-item"><input type="checkbox" name="trafego_pago" value="Não"><span class="check-box"></span><span class="check-label">Não</span></label>
+          <label class="check-item"><input type="checkbox" name="trafego_pago" value="Ainda não sei"><span class="check-box"></span><span class="check-label">Ainda não sei</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Integrações desejadas</div>
+        <div class="check-grid">
+          <label class="check-item"><input type="checkbox" name="integracoes" value="WhatsApp API"><span class="check-box"></span><span class="check-label">WhatsApp API</span></label>
+          <label class="check-item"><input type="checkbox" name="integracoes" value="Google Analytics"><span class="check-box"></span><span class="check-label">Google Analytics</span></label>
+          <label class="check-item"><input type="checkbox" name="integracoes" value="Pixel Meta"><span class="check-box"></span><span class="check-label">Pixel Meta</span></label>
+          <label class="check-item"><input type="checkbox" name="integracoes" value="Sistema de agendamento"><span class="check-box"></span><span class="check-label">Agendamento online</span></label>
+          <label class="check-item"><input type="checkbox" name="integracoes" value="CRM"><span class="check-box"></span><span class="check-label">CRM</span></label>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Vão produzir conteúdo? Há interesse em blog ou isca digital?</div>
+        <textarea name="conteudo" placeholder="Ex: Queremos um blog sobre saúde mental, e planejamos criar um e-book gratuito..."></textarea>
+      </div>
+      <div class="question">
+        <div class="question-label"><span class="q-dot"></span>Alguma informação adicional que queira compartilhar?</div>
+        <textarea name="observacoes" placeholder="Referências de sites que gostam, prazo, orçamento, expectativas..."></textarea>
+      </div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="prevSection()">← Voltar</button>
+      <button class="btn btn-submit" onclick="submitForm()">✨ Enviar briefing completo</button>
+    </div>
+  </div>
+
+  <!-- ═══ SUCCESS ═══ -->
+  <div class="success-screen" id="successScreen">
+    <div class="success-icon">&#x2705;</div>
+    <h2>Briefing concluído!</h2>
+    <p>Obrigado por preencher com cuidado. Clique no botão abaixo para enviar suas respostas diretamente pelo WhatsApp.</p>
+    <div class="success-actions">
+      <a class="whatsapp-btn" id="whatsappBtn" href="#" target="_blank">&#x1F4F1; Enviar pelo WhatsApp</a>
+      <button class="copy-btn" id="copyBtn" onclick="copyResult()">&#x1F4CB; Copiar respostas</button>
+      <span class="hint">As respostas serão enviadas para o responsável pelo projeto.</span>
+    </div>
+    <div class="result-box" id="resultBox" style="margin-top:24px;"></div>
+  </div>
+
+</div>
+
+<script>
+  let currentSection = 1;
+  const totalSections = 12;
+
+  function updateProgress() {
+    const pct = ((currentSection - 1) / totalSections) * 100;
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressLabel').textContent = 'Etapa ' + currentSection;
+    document.getElementById('stepCounter').textContent = currentSection + ' de ' + totalSections;
+    document.getElementById('progressWrap').style.display = 'flex';
+  }
+
+  function showSection(n) {
+    document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+    document.querySelector('[data-section="' + n + '"]').classList.add('active');
+    document.getElementById('successScreen').classList.remove('active');
+    updateProgress();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function nextSection() {
+    if (currentSection < totalSections) {
+      currentSection++;
+      showSection(currentSection);
+    }
+  }
+
+  function prevSection() {
+    if (currentSection > 1) {
+      currentSection--;
+      showSection(currentSection);
+    }
+  }
+
+  function collectData() {
+    const result = {};
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+      if (!el.name) return;
+      if (el.type === 'checkbox' || el.type === 'radio') {
+        if (el.checked) {
+          if (!result[el.name]) result[el.name] = [];
+          if (Array.isArray(result[el.name])) result[el.name].push(el.value);
+          else result[el.name] = el.value;
+        }
+      } else {
+        if (el.value.trim()) result[el.name] = el.value.trim();
+      }
+    });
+    return result;
+  }
+
+  function formatResult(data) {
+    const labels = {
+      nome_clinica: '🏷️ Nome e significado',
+      proposta: '💡 Proposta da clínica',
+      proposta_obs: '💡 Proposta (descrição)',
+      diferencial: '⭐ Diferencial',
+      sentimento: '💚 Sentimento no site',
+      frase_clinica: '💬 Frase da clínica',
+      publico_descricao: '👥 Público-alvo',
+      faixa_etaria: '🎂 Faixas de idade',
+      dores: '😟 Principais dores',
+      consciencia: '🧠 Consciência sobre terapia',
+      barreiras: '🚧 Barreiras para buscar ajuda',
+      profissionais: '🧑‍⚕️ Profissionais',
+      abordagens: '🔬 Abordagens',
+      numeros: '📊 Números de prova',
+      posicionamento_tom: '🎯 Tom de posicionamento',
+      servicos: '🧩 Serviços',
+      modalidade: '📡 Modalidade',
+      carro_chefe: '🌟 Serviço carro-chefe',
+      metodo_proprio: '🔧 Método próprio',
+      nivel_com: '🗣️ Nível de comunicação',
+      evitar_termos: '❓ Evitar termos técnicos',
+      estilo_linguagem: '✍️ Estilo de linguagem',
+      frase_representativa: '💬 Frase representativa',
+      canal_chegada: '📥 Como chegam até vocês',
+      duvida_principal: '❓ Principal dúvida',
+      resistencia: '🚧 Resistências',
+      primeiro_atendimento: '🤝 Primeiro atendimento',
+      acao_principal: '🎯 Ação principal do site',
+      cta: '📣 CTA principal',
+      cta_outro: '📣 CTA (outro)',
+      tempo_resposta: '⏱️ Tempo de resposta',
+      argumento_conversao: '💪 Argumento de conversão',
+      localizacao: '📍 Localização',
+      ambiente: '🏠 Ambiente da clínica',
+      fotos_espaco: '📸 Fotos do espaço',
+      depoimentos: '⭐ Depoimentos',
+      google_avaliacoes: '⭐ Avaliações Google',
+      midia: '📺 Mídia / parcerias',
+      fotos_profissionais: '📷 Fotos profissionais',
+      tipo_imagens: '🖼️ Tipo de imagens',
+      estilo_visual: '🎨 Estilo visual',
+      cores: '🎨 Cores',
+      crp: '⚖️ CRP dos profissionais',
+      documentos: '📄 Documentos legais',
+      cnpj: '🏢 CNPJ / razão social',
+      objetivo_site: '🚀 Objetivo do site',
+      trafego_pago: '📢 Tráfego pago',
+      integracoes: '🔗 Integrações',
+      conteudo: '📝 Conteúdo / blog',
+      observacoes: '📌 Observações adicionais'
+    };
+
+    let out = '═══════════════════════════════════\n';
+    out += '   BRIEFING — CLÍNICA DE PSICOLOGIA\n';
+    out += '═══════════════════════════════════\n\n';
+
+    for (const [key, val] of Object.entries(data)) {
+      const label = labels[key] || key;
+      const value = Array.isArray(val) ? val.join(', ') : val;
+      out += label + '\n' + value + '\n\n';
+    }
+    return out.trim();
+  }
+
+  const FORMSPREE = 'https://formspree.io/f/maqaroby';
+  // Coloque seu numero do WhatsApp aqui (55 + DDD + numero, sem espacos)
+  const SEU_WHATSAPP = '5541997758956';
+
+  async function submitForm() {
+    const data = collectData();
+    const formatted = formatResult(data);
+
+    // Esconde secoes e mostra tela de sucesso com loading
+    document.querySelectorAll('.section-card').forEach(c => c.classList.remove('active'));
+    document.getElementById('progressWrap').style.display = 'none';
+    document.getElementById('successScreen').classList.add('active');
+    document.getElementById('resultBox').textContent = 'Enviando suas respostas...';
+    document.getElementById('whatsappBtn').style.display = 'none';
+    document.getElementById('copyBtn').style.display = 'none';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    try {
+      const payload = Object.assign({}, data, { _resumo_completo: formatted });
+      const res = await fetch(FORMSPREE, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      if (res.ok) {
+        document.querySelector('.success-screen h2').textContent = 'Briefing enviado!';
+        document.querySelector('.success-screen p').textContent = 'Respostas recebidas com sucesso. Entraremos em contato em breve!';
+        document.querySelector('.hint').textContent = 'Voce tambem pode avisar pelo WhatsApp clicando abaixo.';
+      } else {
+        throw new Error('falha');
+      }
+    } catch(e) {
+      document.querySelector('.success-screen h2').textContent = 'Quase la!';
+      document.querySelector('.success-screen p').textContent = 'Nao foi possivel enviar automaticamente. Copie as respostas e envie pelo WhatsApp.';
+      document.querySelector('.hint').textContent = 'Use o botao copiar e cole no WhatsApp.';
+    }
+
+    // Sempre mostra os botoes e o resultado
+    document.getElementById('resultBox').textContent = formatted;
+    document.getElementById('whatsappBtn').style.display = 'inline-flex';
+    document.getElementById('copyBtn').style.display = 'inline-block';
+
+    // Gera link WhatsApp com mensagem curta
+    const aviso = 'Ola! Preenchi o briefing completo para o site da clinica. Pode verificar no seu email ou me pedir as respostas aqui!';
+    const link = 'https://wa.me/' + SEU_WHATSAPP + '?text=' + encodeURIComponent(aviso);
+    document.getElementById('whatsappBtn').href = link;
+  }
+
+  function copyResult() {
+    const text = document.getElementById('resultBox').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.getElementById('copyBtn');
+      btn.textContent = 'Copiado!';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = 'Copiar respostas'; btn.classList.remove('copied'); }, 2500);
+    });
+  }
+
+  // Init
+  updateProgress();
+</script>
+</body>
+</html>
